@@ -22,7 +22,7 @@ export interface Scene {
 export const scenes: Scene[] = [
   {
     id: "telemetry",
-    bg: "#bcd4ff", fg: "#0d1f3c", dot: "#1d43e8", hot: "#ffffff",
+    bg: "#1233b8", fg: "#ffffff", dot: "#8fc5ff", hot: "#ffe04a",
     title: "Filling the gaps in 143 weather stations",
     result:
       "Sensors drop out. I built the pipeline that finds each gap and fills it, during my internship at Annam.AI, IIT Ropar. It runs in production on AWS.",
@@ -31,12 +31,12 @@ export const scenes: Scene[] = [
       { value: "0.991", label: "R² on filled values" },
       { value: "136", label: "outages detected" },
     ],
-    caption: "White dots are filled values. This drawing shows the method, not live readings.",
+    caption: "Yellow dots are filled values. This drawing shows the method, not live readings.",
     tools: "Python, LightGBM, XGBoost, AWS Fargate, DynamoDB, Terraform",
   },
   {
     id: "inventory",
-    bg: "#ffc043", fg: "#0d1f3c", dot: "#0d1f3c", hot: "#ffffff",
+    bg: "#ffffff", fg: "#081a5c", dot: "#1740e0", hot: "#ff7a1a",
     title: "73 messy supplier records become 52 clean ones",
     result:
       "A business analysis project on synthetic data: requirements, process maps, data mapping and testing for moving a retailer's stock into one system.",
@@ -45,13 +45,13 @@ export const scenes: Scene[] = [
       { value: "39", label: "duplicates merged" },
       { value: "0", label: "unexplained differences" },
     ],
-    caption: "Each block is one supplier. White dots are duplicate records merged into it.",
+    caption: "Each block is one supplier. Orange dots are duplicate records merged into it.",
     tools: "SQL, Python, Excel, DAX, BRD, UAT",
     repo: gh + "inventory-data-migration",
   },
   {
     id: "walmart",
-    bg: "#d6cffb", fg: "#0d1f3c", dot: "#3a3f8f", hot: "#d2340f",
+    bg: "#ffe04a", fg: "#081a5c", dot: "#1740e0", hot: "#e0261f",
     title: "Where Walmart's sales really come from",
     result:
       "I wrote 29 SQL queries over 421,570 sales records. A third of departments bring in 80% of sales, and the week before Christmas sells 70% more than a normal week.",
@@ -66,7 +66,7 @@ export const scenes: Scene[] = [
   },
   {
     id: "risk",
-    bg: "#a8e5cb", fg: "#0d1f3c", dot: "#5b9280", hot: "#0d1f3c",
+    bg: "#1233b8", fg: "#ffffff", dot: "#7f9bf5", hot: "#ffe04a",
     title: "Is the extra return worth the risk?",
     result:
       "Five years of real NSE prices for a hypothetical ₹10 lakh portfolio. It returned more than the Nifty 50 with smaller swings. I calculated every core metric in both SQL and Python to check it.",
@@ -75,13 +75,13 @@ export const scenes: Scene[] = [
       { value: "-13.1%", label: "worst fall, Nifty -16.5%" },
       { value: "69/69", label: "metrics match" },
     ],
-    caption: "Value of ₹10 lakh invested in November 2021. The dark line is the portfolio, the green one is the Nifty 50.",
+    caption: "Value of ₹10 lakh invested in November 2021. The yellow line is the portfolio, the pale blue one is the Nifty 50.",
     tools: "Python, SQL, DAX, Power BI data model",
     repo: gh + "portfolio-risk-dashboard",
   },
   {
     id: "tourism",
-    bg: "#e6ecf1", fg: "#0d1f3c", dot: "#0d1f3c", hot: "#1d43e8",
+    bg: "#1740e0", fg: "#ffffff", dot: "#b9caff", hot: "#ffe04a",
     title: "Forecasting a week of Himachal traffic",
     result:
       "My dissertation uses 100,000 synthetic vehicle records matched to published tourism figures. The daily forecast is off by about 9 to 10%, against 16% for a simple weekly guess.",
@@ -90,7 +90,7 @@ export const scenes: Scene[] = [
       { value: "4", label: "travel patterns found" },
       { value: "12", label: "districts" },
     ],
-    caption: "Tourist arrivals by month. Blue is the 2025 outlook, a rough guide with a 25% margin.",
+    caption: "Tourist arrivals by month. Yellow is the 2025 outlook, a rough guide with a 25% margin.",
     tools: "Python, SARIMA, K-Means, Isolation Forest",
     repo: gh + "hp-tourism-demand-forecasting",
   },

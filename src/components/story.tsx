@@ -1,20 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { scenes, type Scene } from "@/data/content";
 import { siteConfig } from "@/config/site";
 import { noise, scenesByName, type Formation } from "./formations";
+import { GapLab } from "./gap-lab";
+import { ProjectDialog } from "./project-dialog";
 
-const hero = { bg: "#e6ecf1", dot: "#0d1f3c", hot: "#1d43e8" };
+const hero = { bg: "#1740e0", fg: "#ffffff", dot: "#9db4ff", hot: "#ffe04a" };
 const looks = [hero, ...scenes];
 const ease = (t: number) => t * t * (3 - 2 * t);
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const mix = (a: string, b: string, t: number) => {
   const x = rgb(a), y = rgb(b);
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(" ")})`;
+  return x.map((v, i) => Math.round(v + (y[i] - v) * t));
 };
+/** Yellow and blue turn muddy when mixed directly, so that fade passes through white. */
+const blend = (a: string, b: string, t: number) => {
+  const muddy = rgb(a)[2] < 120 || rgb(b)[2] < 120;
+  if (!muddy) return mix(a, b, t);
+  return t < 0.5 ? mix(a, "#ffffff", t * 2) : mix("#ffffff", b, t * 2 - 1);
+};
+const bright = (c: number[]) => c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114 > 140;
 
 /**
  * One canvas stays behind the page. Every chart has its own place in the
@@ -23,6 +32,7 @@ const mix = (a: string, b: string, t: number) => {
 export function Story() {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [open, setOpen] = useState<Scene | null>(null);
 
   useEffect(() => {
     const el = root.current!, c = canvas.current!, g = c.getContext("2d")!;
@@ -64,7 +74,13 @@ export function Story() {
       const from = looks[Math.max(0, k - 1)], to = looks[k];
       const intro = still ? 1 : clamp((now - born) / 1700), time = still ? 0 : now / 1000;
 
-      el.style.backgroundColor = k ? mix(from.bg, to.bg, ease(p)) : hero.bg;
+      const tone = k ? blend(from.bg, to.bg, ease(p)) : rgb(hero.bg);
+      const ink = bright(tone) ? "#081a5c" : "#ffffff", paper = `rgb(${tone.join(" ")})`;
+      el.style.backgroundColor = paper;
+      const top = document.documentElement.dataset;
+      if (top.story !== (bright(tone) ? "light" : "dark")) top.story = bright(tone) ? "light" : "dark";
+      el.style.setProperty("--ink", ink);
+      el.style.setProperty("--paper", paper);
       g.clearRect(0, 0, w, h);
       const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
       for (let i = 0; i < n; i++) {
@@ -103,7 +119,7 @@ export function Story() {
         g.globalAlpha = dim * (raw ? 0.6 : 1); g.fillStyle = colour; g.fill(paths[i]);
       });
       // Chart labels travel with their chart.
-      g.fillStyle = "#0d1f3c"; g.font = `500 ${w < 760 ? 12 : 14}px ${font}`;
+      g.fillStyle = ink; g.font = `500 ${w < 760 ? 12 : 14}px ${font}`;
       [k - 1, k].forEach((i) => {
         if (i < 1) return;
         g.globalAlpha = i === k ? clamp((p - 0.8) / 0.2) : clamp(1 - p * 3);
@@ -141,7 +157,8 @@ export function Story() {
   }, []);
 
   return (
-    <div ref={root} className="story" style={{ backgroundColor: hero.bg }}>
+    <>
+    <div ref={root} className="story" style={{ backgroundColor: hero.bg, "--ink": hero.fg, "--paper": hero.bg, "--cobalt": hero.hot } as React.CSSProperties}>
       <div className="story-stage" aria-hidden="true"><canvas ref={canvas} /></div>
 
       <section id="home" className="hero">
@@ -163,12 +180,14 @@ export function Story() {
         <div className="hero-noise" data-chart />
       </section>
 
-      {scenes.map((s, i) => <Work key={s.id} s={s} first={i === 0} />)}
+      {scenes.map((s, i) => <Work key={s.id} s={s} first={i === 0} onOpen={() => setOpen(s)} />)}
     </div>
+    <ProjectDialog scene={open} onChange={setOpen} />
+    </>
   );
 }
 
-function Work({ s, first }: { s: Scene; first: boolean }) {
+function Work({ s, first, onOpen }: { s: Scene; first: boolean; onOpen: () => void }) {
   return (
     <section id={first ? "work" : s.id} className={`work work-${s.id}`}>
       <h2>{s.title}</h2>
@@ -184,8 +203,12 @@ function Work({ s, first }: { s: Scene; first: boolean }) {
           ))}
         </dl>
         <p className="tools">{s.tools}</p>
-        {s.repo && <a className="btn" href={s.repo} target="_blank" rel="noreferrer">View code on GitHub</a>}
+        <div className="actions">
+          <button type="button" className="btn solid" onClick={onOpen}>Full project details</button>
+          {s.repo && <a className="btn" href={s.repo} target="_blank" rel="noreferrer">View code</a>}
+        </div>
       </div>
+      {s.id === "telemetry" && <GapLab />}
     </section>
   );
 }
