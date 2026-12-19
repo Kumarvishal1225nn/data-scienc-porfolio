@@ -41,6 +41,10 @@ export const siteConfig = {
    * order. Add a repo name here when you publish something new.
    */
   showcaseRepos: [
+    "inventory-data-migration",
+    "walmart-sales-analytics-sql",
+    "portfolio-risk-dashboard",
+    "hp-tourism-demand-forecasting",
     "Bike-Sharing-Demand-Prediction",
     "Text-Sentiment-Analysis",
     "Fake-news-Detection",
