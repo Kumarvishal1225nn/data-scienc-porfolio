@@ -219,6 +219,44 @@ function Tourism({ still }: Props) {
   );
 }
 
+/* Messy legacy records on the left, mapped into one clean table. */
+function Inventory({ still }: Props) {
+  const rows = [38, 70, 102, 134, 166];
+  const shift = [0, 14, 5, 20, 9];
+  const target = [54, 86, 118, 150];
+  const map = [0, 1, 1, 2, 3];
+  return (
+    <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
+      {rows.map((y, i) => {
+        const b = target[map[i]];
+        return (
+          <g key={y}>
+            <rect x={24 + shift[i]} y={y} width={92 - shift[i]} height={18} rx={4} fill={P} stroke={i === 2 ? V : L} />
+            <rect x={32 + shift[i]} y={y + 7} width={30 + ((i * 13) % 26)} height={4} rx={2} fill={i === 2 ? V : S} opacity={0.7} />
+            <path
+              d={`M120,${y + 9} C180,${y + 9} 180,${b + 10} 240,${b + 10}`}
+              fill="none"
+              stroke={i === 2 ? V : L}
+              strokeWidth={1.6}
+              strokeDasharray={still ? undefined : "6 5"}
+              className={still ? "" : "viz-flow"}
+            />
+          </g>
+        );
+      })}
+      <rect x={240} y={26} width={136} height={154} rx={8} fill={P} stroke={L} />
+      <rect x={252} y={37} width={60} height={5} rx={2} fill={A} />
+      {target.map((y) => (
+        <g key={y}>
+          <rect x={252} y={y + 8} width={34} height={5} rx={2} fill={S} />
+          <rect x={296} y={y + 8} width={44} height={5} rx={2} fill={L} />
+          <path d={`M354,${y + 10} l4,4 l7,-8`} fill="none" stroke={A} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /* Horizontal bars by segment + a donut split. */
 function Walmart({ still }: Props) {
   const bars = [0.92, 0.78, 0.71, 0.6, 0.52, 0.41];
@@ -359,6 +397,8 @@ export function ProjectVisualArt({ kind, still = false }: { kind: ProjectVisual;
       return <Supply still={still} />;
     case "tourism":
       return <Tourism still={still} />;
+    case "inventory":
+      return <Inventory still={still} />;
     case "walmart":
       return <Walmart still={still} />;
     case "aqi":
