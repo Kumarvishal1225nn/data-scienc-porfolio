@@ -122,6 +122,7 @@ export type ProjectVisual =
   | "retail"
   | "supply"
   | "tourism"
+  | "inventory"
   | "walmart"
   | "aqi"
   | "risk";
@@ -175,35 +176,65 @@ export const projects: Project[] = [
   },
   {
     id: "tourism",
-    title: "Himachal tourist vehicle flows",
+    title: "Tourism demand forecasting",
     context: "Dissertation",
-    tagline: "Seasonal tourist traffic: clusters, anomalies and forecasts.",
+    tagline: "Forecasts Himachal tourist traffic up to a week ahead.",
     visual: "tourism",
     category: "Machine learning",
-    tech: ["Python", "K-Means", "Isolation Forest", "ARIMA"],
-    headline: { value: "100,000", label: "rows analysed" },
+    tech: ["Python", "K-Means", "Isolation Forest", "SARIMA"],
+    headline: { value: "100,000", label: "synthetic records" },
     highlights: [
-      "Dataset calibrated to real HP tourism statistics",
-      "K-Means segments, Isolation Forest anomalies, ARIMA forecast",
-      "14-section analysis notebook + report",
+      "Synthetic data calibrated to published HP tourism statistics",
+      "SARIMA error of 9–10% for daily traffic, against about 16% for a simple weekly forecast",
+      "K-Means found 4 travel patterns across 12 districts",
     ],
     metrics: [
-      { label: "Rows", value: "100K" },
-      { label: "Analysis sections", value: "14" },
+      { label: "Daily forecast error", value: "9–10%" },
+      { label: "Travel patterns", value: "4" },
+      { label: "Districts", value: "12" },
     ],
+    repoUrl: "https://github.com/Kumarvishal1225nn/hp-tourism-demand-forecasting",
+  },
+  {
+    id: "inventory",
+    title: "Inventory data migration",
+    context: "IT business analysis · synthetic data",
+    tagline: "Moves messy stock records into one clean, checked system.",
+    visual: "inventory",
+    category: "Analytics",
+    tech: ["SQL", "Python", "Excel", "DAX"],
+    headline: { value: "14/14", label: "SQL checks passed" },
+    highlights: [
+      "BRD, process maps, gap analysis, source-to-target mapping, RAID log and UAT",
+      "Merged 21 duplicate suppliers and 18 duplicate products",
+      "Source and target reconciled with no unexplained difference",
+    ],
+    metrics: [
+      { label: "Duplicates merged", value: "39" },
+      { label: "Transformation rules", value: "15" },
+      { label: "Unexplained difference", value: "0" },
+    ],
+    repoUrl: "https://github.com/Kumarvishal1225nn/inventory-data-migration",
   },
   {
     id: "walmart",
     title: "Walmart sales analytics",
-    tagline: "SQL deep-dive into what sells, where and when.",
+    tagline: "What drives store performance across 45 Walmart stores.",
     visual: "walmart",
     category: "Analytics",
-    tech: ["SQL", "Excel"],
-    headline: { value: "10K+", label: "transactions" },
+    tech: ["SQL", "SQLite", "Python"],
+    headline: { value: "421,570", label: "weekly sales records" },
     highlights: [
-      "Sales by branch, product line and time of day",
-      "Revenue and customer-type breakdowns in SQL",
+      "29 KPI queries using CTEs and window functions",
+      "29 of 81 departments bring in 80% of sales",
+      "Sales rise 70% above a normal week just before Christmas",
+      "Trend report with 8 recommendations",
     ],
+    metrics: [
+      { label: "Stores", value: "45" },
+      { label: "KPI queries", value: "29" },
+    ],
+    repoUrl: "https://github.com/Kumarvishal1225nn/walmart-sales-analytics-sql",
   },
   {
     id: "aqi",
@@ -220,12 +251,23 @@ export const projects: Project[] = [
   },
   {
     id: "risk",
-    title: "Portfolio analytics & risk dashboard",
-    tagline: "Returns, Sharpe ratio and drawdowns at a glance.",
+    title: "Portfolio risk dashboard",
+    tagline: "Five years of risk and return, checked in SQL and Python.",
     visual: "risk",
     category: "BI dashboards",
-    tech: ["Python", "SQL", "Power BI"],
-    highlights: ["Sharpe ratio and maximum drawdown tracking", "Interactive Power BI views"],
+    tech: ["Python", "SQL", "DAX"],
+    headline: { value: "69/69", label: "SQL and Python metrics match" },
+    highlights: [
+      "Hypothetical ₹10 lakh portfolio of 8 NSE stocks and 4 ETFs, using real prices",
+      "Sharpe ratio, drawdown, beta, VaR and risk contribution",
+      "Power BI data model and DAX measures included",
+    ],
+    metrics: [
+      { label: "Annual return", value: "10.9%" },
+      { label: "Nifty 50 return", value: "6.8%" },
+      { label: "Max drawdown", value: "-13.1%" },
+    ],
+    repoUrl: "https://github.com/Kumarvishal1225nn/portfolio-risk-dashboard",
   },
   {
     id: "taxi",
