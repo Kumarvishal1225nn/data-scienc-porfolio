@@ -14,7 +14,7 @@ const roles = ["Data Analyst", "Business Analyst", "ML Engineer"];
 const stats = [
   { value: "143", label: "IoT sensors in production" },
   { value: "100,000", label: "rows modelled" },
-  { value: "10K+", label: "sales transactions" },
+  { value: "421K+", label: "sales records" },
   { value: "0.991", label: "R² on sensor gaps" },
 ];
 
