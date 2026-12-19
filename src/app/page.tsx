@@ -8,7 +8,7 @@ import { Experience } from "@/components/sections/experience";
 import { Contact } from "@/components/sections/contact";
 import { ScrollMarquee } from "@/components/ui/marquee";
 
-const numbers = ["143 IoT sensors", "100,000 rows", "10K+ transactions", "R² 0.991", "136 outages caught", "5-min resolution"];
+const numbers = ["143 IoT sensors", "100,000 rows", "421,570 sales records", "R² 0.991", "136 outages caught", "5-min resolution"];
 const tools = ["Python", "SQL", "LightGBM", "XGBoost", "Power BI", "Tableau", "AWS", "Pandas", "ARIMA"];
 
 export default function Home() {
