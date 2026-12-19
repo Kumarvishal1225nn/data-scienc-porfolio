@@ -134,7 +134,7 @@ p { text-wrap: pretty; }
 .lab-range::-webkit-slider-thumb { appearance: none; width: 58px; height: 36px; margin-top: -15px; border-radius: 99px; background: linear-gradient(170deg, #ffffffb3, #ffffff4d 45%, #ffffff8c); box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #ffffffb3, inset 0 0 8px #ffffff80, 0 5px 16px #050f3866; transition: scale .4s var(--spring); }
 .lab-range:active::-webkit-slider-thumb { scale: 1.22 1.16; }
 .lab-range::-moz-range-thumb { width: 58px; height: 36px; border: 0; border-radius: 99px; background: linear-gradient(170deg, #ffffffb3, #ffffff4d 45%, #ffffff8c); box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #ffffffb3, 0 5px 16px #050f3866; }
-.lab-tiers { display: grid; grid-template-columns: 25fr 45fr 30fr; gap: 1.2rem; }
+.lab-tiers { display: grid; grid-template-columns: 25fr 45fr 30fr; gap: 1.2rem; align-items: start; }
 .lab-tiers button { text-align: left; cursor: pointer; opacity: .75; padding: .4rem 0 .8rem; transition: opacity .25s; }
 .lab-tiers button:hover, .lab-tiers button[aria-pressed="true"] { opacity: 1; }
 .lab-tiers strong { display: block; font-size: 1.15rem; font-weight: 600; }
