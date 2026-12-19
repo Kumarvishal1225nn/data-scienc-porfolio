@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/instrument-sans/index.css";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s · ${siteConfig.name}`,
+    template: `%s, ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: siteConfig.url,
-    siteName: `${siteConfig.name} — Portfolio`,
+    siteName: siteConfig.fullName,
     images: [{ url: siteConfig.profileImage, width: 1100, height: 1041, alt: siteConfig.fullName }],
   },
   twitter: {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070c18",
+  themeColor: "#e6ecf1",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,14 +59,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en">
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to content
-        </a>
+        <a href="#main" className="skip">Skip to content</a>
         {children}
         <script
           type="application/ld+json"
